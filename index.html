@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ejercicio 21 - PEÑA NAVA ALAN ABRAHAM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 620px;
+      margin: 40px auto;
+      background: #f0f2f5;
+      color: #333;
+      padding: 0 1rem;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: #7f8c8d;
+      font-size: 0.85rem;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      color: #2980b9;
+      font-size: 1rem;
+      border-bottom: 2px solid #2980b9;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .input-row label {
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .input-row input[type="number"] {
+      width: 90px;
+      padding: 7px 10px;
+      border: 2px solid #bdc3c7;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: Arial, sans-serif;
+      transition: border-color 0.2s;
+    }
+
+    .input-row input:focus {
+      border-color: #2980b9;
+      outline: none;
+    }
+
+    button {
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+      font-weight: bold;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: filter 0.15s, transform 0.1s;
+    }
+
+    button:active { transform: scale(0.97); }
+    button:hover  { filter: brightness(1.08); }
+
+    .btn-all  { background: #2980b9; color: white; width: 100%; padding: 10px; }
+    .btn-suma { background: #27ae60; color: white; }
+    .btn-rest { background: #e74c3c; color: white; }
+    .btn-div  { background: #8e44ad; color: white; }
+    .btn-exp  { background: #e67e22; color: white; }
+
+    .op-expr {
+      font-size: 0.85rem;
+      color: #95a5a6;
+      margin-bottom: 10px;
+    }
+
+    .resultado {
+      margin-top: 10px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      min-height: 28px;
+    }
+
+    .c-suma { color: #27ae60; }
+    .c-rest { color: #e74c3c; }
+    .c-div  { color: #8e44ad; }
+    .c-exp  { color: #e67e22; }
+    .c-err  { color: #e74c3c; font-size: 0.9rem; font-weight: normal; }
+
+    code {
+      background: #eee;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 0.88em;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>⚙️ Operaciones Aritméticas con Formulario</h1>
+  <p class="subtitle">Peña Nava Alan Abraham · Ing. en Sistemas Computacionales · Los Mochis, Sinaloa</p>
+
+  <div class="card">
+    <h2>Ingresa los valores</h2>
+    <div class="input-row">
+      <label for="inputA">a =</label>
+      <input type="number" id="inputA" value="12" />
+      <label for="inputB">b =</label>
+      <input type="number" id="inputB" value="4" />
+    </div>
+    <button class="btn-all" id="btn-all">Calcular todas las operaciones</button>
+  </div>
+
+  <div class="card">
+    <h2>➕ Suma</h2>
+    <p class="op-expr"><code>a + b</code></p>
+    <button class="btn-suma" onclick="calcular('suma')">Calcular suma</button>
+    <p class="resultado c-suma" id="res-suma"></p>
+  </div>
+
+  <div class="card">
+    <h2>➖ Resta</h2>
+    <p class="op-expr"><code>a - b</code></p>
+    <button class="btn-rest" onclick="calcular('resta')">Calcular resta</button>
+    <p class="resultado c-rest" id="res-resta"></p>
+  </div>
+
+  <div class="card">
+    <h2>➗ División</h2>
+    <p class="op-expr"><code>a / b</code></p>
+    <button class="btn-div" onclick="calcular('division')">Calcular división</button>
+    <p class="resultado c-div" id="res-division"></p>
+  </div>
+
+  <div class="card">
+    <h2>🔢 Exponenciación</h2>
+    <p class="op-expr"><code>a ** b</code></p>
+    <button class="btn-exp" onclick="calcular('exponenciacion')">Calcular exponenciación</button>
+    <p class="resultado c-exp" id="res-exponenciacion"></p>
+  </div>
+
+  <script>
+    function obtenerValores() {
+      var a = parseFloat(document.getElementById("inputA").value);
+      var b = parseFloat(document.getElementById("inputB").value);
+      if (isNaN(a) || isNaN(b)) {
+        alert("Por favor ingresa valores numéricos válidos en ambos campos.");
+        return null;
+      }
+      return { a: a, b: b };
+    }
+
+    function calcular(op) {
+      var vals = obtenerValores();
+      if (!vals) return;
+      var a = vals.a, b = vals.b;
+      var el, res;
+
+      switch (op) {
+        case "suma":
+          el = document.getElementById("res-suma");
+          el.className = "resultado c-suma";
+          el.textContent = a + " + " + b + " = " + (a + b);
+          break;
+
+        case "resta":
+          el = document.getElementById("res-resta");
+          el.className = "resultado c-rest";
+          el.textContent = a + " - " + b + " = " + (a - b);
+          break;
+
+        case "division":
+          el = document.getElementById("res-division");
+          if (b === 0) {
+            el.className = "resultado c-err";
+            el.textContent = "⚠️ División entre cero no permitida";
+            return;
+          }
+          res = a / b;
+          el.className = "resultado c-div";
+          el.textContent = a + " / " + b + " = " + (Number.isInteger(res) ? res : res.toFixed(4));
+          break;
+
+        case "exponenciacion":
+          el = document.getElementById("res-exponenciacion");
+          el.className = "resultado c-exp";
+          el.textContent = a + " ** " + b + " = " + (a ** b);
+          break;
+      }
+    }
+
+    document.getElementById("btn-all").addEventListener("click", function() {
+      calcular("suma");
+      calcular("resta");
+      calcular("division");
+      calcular("exponenciacion");
+    });
+  </script>
+
+</body>
+</html>
